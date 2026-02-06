@@ -1,0 +1,1297 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ระบบจัดเก็บข้อมูลประวัติส่วนตัว">
+    <title>ข้อมูลประวัติส่วนตัว</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-gradient: linear-gradient(135deg, #2ecc71 0%, #27ae60 50%, #229954 100%);
+            --secondary-gradient: linear-gradient(135deg, #f39c12 0%, #e67e22 100%);
+            --accent-gradient: linear-gradient(135deg, #1abc9c 0%, #16a085 100%);
+            --success-color: #2ecc71;
+            --bg-dark: #0d1f0f;
+            --bg-card: rgba(20, 40, 25, 0.85);
+            --bg-input: rgba(30, 50, 35, 0.9);
+            --text-primary: #ecf0f1;
+            --text-secondary: #a8c5a0;
+            --border-color: rgba(46, 204, 113, 0.3);
+            --jungle-green: #2ecc71;
+            --forest-dark: #1e5631;
+            --golden-sun: #f39c12;
+            --leaf-green: #27ae60;
+            --earth-brown: #8b4513;
+            --shadow-lg: 0 20px 40px rgba(30, 86, 49, 0.4), 0 10px 20px rgba(46, 204, 113, 0.2);
+            --shadow-xl: 0 30px 60px rgba(30, 86, 49, 0.5), 0 15px 30px rgba(46, 204, 113, 0.3);
+            --shadow-glow: 0 0 30px rgba(46, 204, 113, 0.4), 0 0 60px rgba(27, 174, 96, 0.3);
+        }
+
+        body {
+            font-family: 'Noto Sans Thai', sans-serif;
+            background: linear-gradient(180deg, #0d1f0f 0%, #1a3d1f 50%, #0d1f0f 100%);
+            color: var(--text-primary);
+            min-height: 100vh;
+            padding: 2rem;
+            position: relative;
+            overflow-x: hidden;
+            background-image:
+                radial-gradient(circle at 20% 30%, rgba(46, 204, 113, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(243, 156, 18, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 50% 50%, rgba(26, 188, 156, 0.08) 0%, transparent 60%);
+            animation: jungleBreeze 20s ease infinite;
+        }
+
+        @keyframes jungleBreeze {
+
+            0%,
+            100% {
+                background-position: 0% 50%;
+                filter: brightness(1);
+            }
+
+            50% {
+                background-position: 100% 50%;
+                filter: brightness(1.1);
+            }
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('pexels-gabriel-rondina-310266678-29506275.jpg');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.12;
+            pointer-events: none;
+            z-index: 0;
+            filter: blur(3px);
+        }
+
+        body::after {
+            content: '🌿';
+            position: fixed;
+            top: 5%;
+            right: 5%;
+            font-size: 8rem;
+            opacity: 0.15;
+            pointer-events: none;
+            z-index: 1;
+            animation: leafSway 6s ease-in-out infinite;
+            filter: drop-shadow(0 0 20px rgba(46, 204, 113, 0.3));
+        }
+
+        @keyframes leafSway {
+
+            0%,
+            100% {
+                transform: rotate(-5deg) translateY(0);
+            }
+
+            50% {
+                transform: rotate(5deg) translateY(-20px);
+            }
+        }
+
+        @keyframes leafFloat {
+            0% {
+                transform: translate(0, 0) rotate(0deg);
+            }
+
+            100% {
+                transform: translate(50px, 50px) rotate(360deg);
+            }
+        }
+
+        .container {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .container::before {
+            content: '🦜';
+            position: absolute;
+            top: -50px;
+            left: -80px;
+            font-size: 5rem;
+            opacity: 0.3;
+            animation: birdFly 8s ease-in-out infinite;
+            z-index: -1;
+        }
+
+        .container::after {
+            content: '🌺';
+            position: absolute;
+            bottom: 100px;
+            right: -60px;
+            font-size: 4rem;
+            opacity: 0.25;
+            animation: flowerBounce 4s ease-in-out infinite;
+            z-index: -1;
+        }
+
+        @keyframes birdFly {
+
+            0%,
+            100% {
+                transform: translate(0, 0) rotate(-10deg);
+            }
+
+            50% {
+                transform: translate(30px, -20px) rotate(10deg);
+            }
+        }
+
+        @keyframes flowerBounce {
+
+            0%,
+            100% {
+                transform: translateY(0) scale(1);
+            }
+
+            50% {
+                transform: translateY(-15px) scale(1.1);
+            }
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 3rem;
+            animation: fadeInDown 0.6s ease-out;
+            position: relative;
+            padding: 2rem;
+            background: linear-gradient(135deg, rgba(46, 204, 113, 0.1) 0%, rgba(26, 188, 156, 0.1) 100%);
+            border-radius: 20px;
+            border: 2px solid rgba(46, 204, 113, 0.2);
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '🌴';
+            position: absolute;
+            top: -20px;
+            left: 20px;
+            font-size: 3rem;
+            opacity: 0.2;
+            animation: palmSway 5s ease-in-out infinite;
+        }
+
+        .header::after {
+            content: '🦋';
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            font-size: 2.5rem;
+            opacity: 0.3;
+            animation: butterflyFloat 6s ease-in-out infinite;
+        }
+
+        @keyframes palmSway {
+
+            0%,
+            100% {
+                transform: rotate(-3deg);
+            }
+
+            50% {
+                transform: rotate(3deg);
+            }
+        }
+
+        @keyframes butterflyFloat {
+
+            0%,
+            100% {
+                transform: translate(0, 0) rotate(0deg);
+            }
+
+            25% {
+                transform: translate(10px, -10px) rotate(5deg);
+            }
+
+            50% {
+                transform: translate(20px, 0) rotate(-5deg);
+            }
+
+            75% {
+                transform: translate(10px, 10px) rotate(5deg);
+            }
+        }
+
+        .header h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+            filter: drop-shadow(0 0 30px rgba(46, 204, 113, 0.4));
+            animation: forestGlow 3s ease-in-out infinite;
+        }
+
+        @keyframes forestGlow {
+
+            0%,
+            100% {
+                filter: drop-shadow(0 0 20px rgba(46, 204, 113, 0.4));
+            }
+
+            50% {
+                filter: drop-shadow(0 0 40px rgba(243, 156, 18, 0.6));
+            }
+        }
+
+        .header p {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            text-shadow: 0 0 10px rgba(46, 204, 113, 0.3);
+        }
+
+        .card {
+            background: var(--bg-card);
+            backdrop-filter: blur(20px);
+            border-radius: 24px;
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--border-color);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            animation: fadeInUp 0.6s ease-out;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(46, 204, 113, 0.15), transparent);
+            transition: left 0.5s;
+        }
+
+        .card::after {
+            content: '🍃';
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 2rem;
+            opacity: 0.15;
+            animation: leafRotate 10s linear infinite;
+        }
+
+        @keyframes leafRotate {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        .card:hover {
+            transform: translateY(-8px) scale(1.01);
+            box-shadow: var(--shadow-glow);
+            border-color: rgba(46, 204, 113, 0.5);
+        }
+
+        .card:hover::before {
+            left: 100%;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 2px solid transparent;
+            background: linear-gradient(90deg, var(--bg-card), var(--bg-card)) padding-box,
+                var(--primary-gradient) border-box;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            position: relative;
+        }
+
+        .section-title::before {
+            content: '';
+            width: 10px;
+            height: 10px;
+            background: var(--jungle-green);
+            border-radius: 50%;
+            box-shadow: 0 0 15px var(--jungle-green), 0 0 30px var(--golden-sun);
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+
+            50% {
+                transform: scale(1.2);
+                opacity: 0.8;
+            }
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        input[type="date"],
+        input[type="number"],
+        textarea,
+        select {
+            width: 100%;
+            padding: 0.875rem 1rem;
+            background: var(--bg-input);
+            backdrop-filter: blur(10px);
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            color: var(--text-primary);
+            font-size: 1rem;
+            font-family: 'Noto Sans Thai', sans-serif;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+        }
+
+        input:focus,
+        textarea:focus,
+        select:focus {
+            outline: none;
+            border-color: var(--jungle-green);
+            box-shadow: 0 0 0 3px rgba(46, 204, 113, 0.15), 0 0 20px rgba(46, 204, 113, 0.3);
+            transform: translateY(-2px);
+            background: rgba(30, 41, 59, 0.95);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            font-family: 'Noto Sans Thai', sans-serif;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .btn-primary {
+            background: var(--primary-gradient);
+            color: white;
+            box-shadow: 0 4px 15px rgba(46, 204, 113, 0.4), 0 0 30px rgba(243, 156, 18, 0.3);
+            border: 1px solid rgba(46, 204, 113, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 6px 25px rgba(46, 204, 113, 0.6), 0 0 40px rgba(243, 156, 18, 0.4);
+        }
+
+        .btn-secondary {
+            background: var(--bg-input);
+            color: var(--text-primary);
+            border: 2px solid var(--border-color);
+            backdrop-filter: blur(10px);
+        }
+
+        .btn-secondary:hover {
+            background: var(--border-color);
+            transform: translateY(-3px);
+            border-color: var(--jungle-green);
+            box-shadow: 0 0 20px rgba(46, 204, 113, 0.3);
+        }
+
+        .button-group {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 2rem;
+        }
+
+        .photo-upload {
+            text-align: center;
+            padding: 2rem;
+            background: var(--bg-input);
+            backdrop-filter: blur(10px);
+            border: 2px dashed var(--border-color);
+            border-radius: 16px;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .photo-upload::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(46, 204, 113, 0.15) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+
+        .photo-upload:hover {
+            border-color: var(--jungle-green);
+            background: rgba(46, 204, 113, 0.08);
+            transform: scale(1.02);
+            box-shadow: 0 0 30px rgba(46, 204, 113, 0.3);
+        }
+
+        .photo-upload:hover::after {
+            opacity: 1;
+        }
+
+        .photo-preview {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 1rem auto;
+            display: none;
+            border: 4px solid var(--jungle-green);
+            box-shadow: 0 0 30px rgba(46, 204, 113, 0.6), 0 0 60px rgba(243, 156, 18, 0.4);
+            animation: photoGlow 3s ease-in-out infinite;
+        }
+
+        @keyframes photoGlow {
+
+            0%,
+            100% {
+                box-shadow: 0 0 20px rgba(46, 204, 113, 0.5), 0 0 40px rgba(243, 156, 18, 0.3);
+            }
+
+            50% {
+                box-shadow: 0 0 40px rgba(46, 204, 113, 0.7), 0 0 80px rgba(243, 156, 18, 0.5);
+            }
+        }
+
+        .success-message {
+            background: var(--accent-gradient);
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: 12px;
+            margin-bottom: 1.5rem;
+            display: none;
+            align-items: center;
+            gap: 0.75rem;
+            animation: slideInRight 0.5s ease-out;
+            box-shadow: 0 4px 20px rgba(46, 204, 113, 0.4), 0 0 40px rgba(26, 188, 156, 0.3);
+            border: 1px solid rgba(46, 204, 113, 0.4);
+        }
+
+        .success-message.show {
+            display: flex;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(100px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 1rem;
+            }
+
+            .header h1 {
+                font-size: 2rem;
+            }
+
+            .card {
+                padding: 1.5rem;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+
+        .info-display {
+            display: none;
+            margin-top: 2rem;
+        }
+
+        .info-item {
+            padding: 1rem;
+            background: var(--bg-input);
+            border-radius: 8px;
+            margin-bottom: 0.75rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .info-label {
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+
+        .info-value {
+            color: var(--text-primary);
+            text-align: right;
+        }
+
+        /* Jungle Decorations */
+        .jungle-vine {
+            position: fixed;
+            top: 0;
+            width: 80px;
+            height: 100%;
+            pointer-events: none;
+            z-index: 3;
+            opacity: 0.3;
+        }
+
+        .jungle-vine.left {
+            left: 0;
+            background: linear-gradient(180deg,
+                    transparent 0%,
+                    rgba(46, 204, 113, 0.2) 20%,
+                    rgba(46, 204, 113, 0.3) 50%,
+                    rgba(46, 204, 113, 0.2) 80%,
+                    transparent 100%);
+            border-right: 3px solid rgba(46, 204, 113, 0.2);
+            animation: vineGrow 3s ease-out;
+        }
+
+        .jungle-vine.right {
+            right: 0;
+            background: linear-gradient(180deg,
+                    transparent 0%,
+                    rgba(26, 188, 156, 0.2) 20%,
+                    rgba(26, 188, 156, 0.3) 50%,
+                    rgba(26, 188, 156, 0.2) 80%,
+                    transparent 100%);
+            border-left: 3px solid rgba(26, 188, 156, 0.2);
+            animation: vineGrow 3s ease-out 0.5s;
+        }
+
+        @keyframes vineGrow {
+            from {
+                height: 0;
+            }
+
+            to {
+                height: 100%;
+            }
+        }
+
+        .floating-leaf {
+            position: fixed;
+            font-size: 2rem;
+            opacity: 0.2;
+            pointer-events: none;
+            z-index: 1;
+            animation: floatAround 15s ease-in-out infinite;
+        }
+
+        .floating-leaf:nth-child(1) {
+            top: 20%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .floating-leaf:nth-child(2) {
+            top: 60%;
+            left: 85%;
+            animation-delay: 3s;
+        }
+
+        .floating-leaf:nth-child(3) {
+            top: 40%;
+            left: 5%;
+            animation-delay: 6s;
+        }
+
+        .floating-leaf:nth-child(4) {
+            top: 80%;
+            left: 90%;
+            animation-delay: 9s;
+        }
+
+        @keyframes floatAround {
+
+            0%,
+            100% {
+                transform: translate(0, 0) rotate(0deg);
+            }
+
+            25% {
+                transform: translate(20px, -30px) rotate(90deg);
+            }
+
+            50% {
+                transform: translate(0, -60px) rotate(180deg);
+            }
+
+            75% {
+                transform: translate(-20px, -30px) rotate(270deg);
+            }
+        }
+
+        .section-title::after {
+            content: '🌿';
+            margin-left: auto;
+            font-size: 1.2rem;
+            opacity: 0.4;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        /* Amazon Animals */
+        .jungle-animal {
+            position: fixed;
+            font-size: 3rem;
+            opacity: 0.4;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        .monkey {
+            top: 10%;
+            left: 8%;
+            animation: monkeySwing 4s ease-in-out infinite;
+        }
+
+        .sloth {
+            top: 15%;
+            right: 12%;
+            animation: slothHang 8s ease-in-out infinite;
+        }
+
+        .toucan {
+            top: 25%;
+            right: 5%;
+            animation: toucanFly 6s ease-in-out infinite;
+        }
+
+        .frog {
+            bottom: 20%;
+            left: 15%;
+            animation: frogJump 3s ease-in-out infinite;
+        }
+
+        .snake {
+            bottom: 30%;
+            right: 10%;
+            animation: snakeSlither 10s linear infinite;
+        }
+
+        .jaguar {
+            bottom: 15%;
+            left: 5%;
+            animation: jaguarProwl 7s ease-in-out infinite;
+        }
+
+        .lizard {
+            top: 50%;
+            left: 3%;
+            animation: lizardCrawl 5s ease-in-out infinite;
+        }
+
+        .hummingbird {
+            top: 35%;
+            right: 8%;
+            animation: hummingbirdHover 2s ease-in-out infinite;
+        }
+
+        @keyframes monkeySwing {
+
+            0%,
+            100% {
+                transform: rotate(-5deg) translateY(0);
+            }
+
+            50% {
+                transform: rotate(5deg) translateY(-15px);
+            }
+        }
+
+        @keyframes slothHang {
+
+            0%,
+            100% {
+                transform: rotate(2deg);
+            }
+
+            50% {
+                transform: rotate(-2deg);
+            }
+        }
+
+        @keyframes toucanFly {
+
+            0%,
+            100% {
+                transform: translate(0, 0) rotate(0deg);
+            }
+
+            25% {
+                transform: translate(-20px, -10px) rotate(-5deg);
+            }
+
+            50% {
+                transform: translate(-40px, 0) rotate(0deg);
+            }
+
+            75% {
+                transform: translate(-20px, 10px) rotate(5deg);
+            }
+        }
+
+        @keyframes frogJump {
+
+            0%,
+            100% {
+                transform: translateY(0) scale(1);
+            }
+
+            50% {
+                transform: translateY(-25px) scale(1.1);
+            }
+        }
+
+        @keyframes snakeSlither {
+
+            0%,
+            100% {
+                transform: translateX(0) rotate(0deg);
+            }
+
+            25% {
+                transform: translateX(10px) rotate(5deg);
+            }
+
+            50% {
+                transform: translateX(0) rotate(0deg);
+            }
+
+            75% {
+                transform: translateX(-10px) rotate(-5deg);
+            }
+        }
+
+        @keyframes jaguarProwl {
+
+            0%,
+            100% {
+                transform: translateX(0);
+            }
+
+            50% {
+                transform: translateX(20px);
+            }
+        }
+
+        @keyframes lizardCrawl {
+
+            0%,
+            100% {
+                transform: translateY(0) rotate(0deg);
+            }
+
+            50% {
+                transform: translateY(10px) rotate(5deg);
+            }
+        }
+
+        @keyframes hummingbirdHover {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-8px);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Jungle Decorations -->
+    <div class="jungle-vine left"></div>
+    <div class="jungle-vine right"></div>
+    <div class="floating-leaf">🍃</div>
+    <div class="floating-leaf">🌿</div>
+    <div class="floating-leaf">🍂</div>
+    <div class="floating-leaf">🌾</div>
+
+    <!-- Amazon Animals -->
+    <div class="jungle-animal monkey">🐒</div>
+    <div class="jungle-animal sloth">🦥</div>
+    <div class="jungle-animal toucan">🦜</div>
+    <div class="jungle-animal frog">🐸</div>
+    <div class="jungle-animal snake">🐍</div>
+    <div class="jungle-animal jaguar">🐆</div>
+    <div class="jungle-animal lizard">🦎</div>
+    <div class="jungle-animal hummingbird">🦜</div>
+
+    <div class="container">
+        <div class="header">
+            <h1>🌿 ข้อมูลประวัติส่วนตัว 🦜</h1>
+            <p>กรอกข้อมูลของคุณให้ครบถ้วนเพื่อจัดเก็บในระบบ</p>
+        </div>
+
+        <div class="success-message" id="successMessage">
+            <span style="font-size: 1.5rem;">✓</span>
+            <span>บันทึกข้อมูลเรียบร้อยแล้ว!</span>
+        </div>
+
+        <form id="profileForm">
+            <!-- ข้อมูลส่วนตัว -->
+            <div class="card">
+                <h2 class="section-title">ข้อมูลส่วนตัว</h2>
+
+                <div class="form-group">
+                    <div class="photo-upload" onclick="document.getElementById('photoInput').click()">
+                        <img id="photoPreview" class="photo-preview" alt="รูปโปรไฟล์">
+                        <div id="uploadText">
+                            <p style="font-size: 3rem; margin-bottom: 0.5rem;">🦜</p>
+                            <p style="color: var(--text-secondary);">คลิกเพื่ออัพโหลดรูปภาพ</p>
+                        </div>
+                        <input type="file" id="photoInput" accept="image/*" style="display: none;">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="firstName">ชื่อ *</label>
+                        <input type="text" id="firstName" name="firstName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="lastName">นามสกุล *</label>
+                        <input type="text" id="lastName" name="lastName" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="nickname">ชื่อเล่น</label>
+                        <input type="text" id="nickname" name="nickname">
+                    </div>
+                    <div class="form-group">
+                        <label for="birthdate">วันเกิด</label>
+                        <input type="date" id="birthdate" name="birthdate">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="gender">เพศ</label>
+                        <select id="gender" name="gender">
+                            <option value="">-- เลือกเพศ --</option>
+                            <option value="male">ชาย</option>
+                            <option value="female">หญิง</option>
+                            <option value="other">อื่นๆ</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="nationality">สัญชาติ</label>
+                        <input type="text" id="nationality" name="nationality" value="ไทย">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="idCard">เลขบัตรประชาชน</label>
+                    <input type="text" id="idCard" name="idCard" maxlength="13" placeholder="1234567890123">
+                </div>
+            </div>
+
+            <!-- ข้อมูลติดต่อ -->
+            <div class="card">
+                <h2 class="section-title">ข้อมูลติดต่อ</h2>
+
+                <div class="form-group">
+                    <label for="address">ที่อยู่ปัจจุบัน</label>
+                    <textarea id="address" name="address" rows="3"></textarea>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="phone">เบอร์โทรศัพท์ *</label>
+                        <input type="tel" id="phone" name="phone" required placeholder="0812345678">
+                    </div>
+                    <div class="form-group">
+                        <label for="email">อีเมล *</label>
+                        <input type="email" id="email" name="email" required placeholder="example@email.com">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="lineId">LINE ID</label>
+                        <input type="text" id="lineId" name="lineId">
+                    </div>
+                    <div class="form-group">
+                        <label for="facebook">Facebook</label>
+                        <input type="text" id="facebook" name="facebook">
+                    </div>
+                </div>
+            </div>
+
+            <!-- ข้อมูลการศึกษา -->
+            <div class="card">
+                <h2 class="section-title">ข้อมูลการศึกษา</h2>
+
+                <div class="form-group">
+                    <label for="education">ระดับการศึกษาสูงสุด</label>
+                    <select id="education" name="education">
+                        <option value="">-- เลือกระดับการศึกษา --</option>
+                        <option value="primary">ประถมศึกษา</option>
+                        <option value="secondary">มัธยมศึกษา</option>
+                        <option value="vocational">ปวช./ปวส.</option>
+                        <option value="bachelor">ปริญญาตรี</option>
+                        <option value="master">ปริญญาโท</option>
+                        <option value="doctoral">ปริญญาเอก</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="institution">สถาบันการศึกษา</label>
+                    <input type="text" id="institution" name="institution">
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="major">สาขาวิชา</label>
+                        <input type="text" id="major" name="major">
+                    </div>
+                    <div class="form-group">
+                        <label for="gpa">เกรดเฉลี่ย (GPA)</label>
+                        <input type="number" id="gpa" name="gpa" step="0.01" min="0" max="4" placeholder="0.00">
+                    </div>
+                </div>
+            </div>
+
+            <!-- ข้อมูลการทำงาน -->
+            <div class="card">
+                <h2 class="section-title">ข้อมูลการทำงาน</h2>
+
+                <div class="form-group">
+                    <label for="occupation">อาชีพปัจจุบัน</label>
+                    <input type="text" id="occupation" name="occupation">
+                </div>
+
+                <div class="form-group">
+                    <label for="company">บริษัท/หน่วยงาน</label>
+                    <input type="text" id="company" name="company">
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="position">ตำแหน่ง</label>
+                        <input type="text" id="position" name="position">
+                    </div>
+                    <div class="form-group">
+                        <label for="experience">ประสบการณ์ทำงาน (ปี)</label>
+                        <input type="number" id="experience" name="experience" min="0" placeholder="0">
+                    </div>
+                </div>
+            </div>
+
+            <!-- ข้อมูลเพิ่มเติม -->
+            <div class="card">
+                <h2 class="section-title">ข้อมูลเพิ่มเติม</h2>
+
+                <div class="form-group">
+                    <label for="skills">ทักษะ/ความสามารถพิเศษ</label>
+                    <textarea id="skills" name="skills" rows="3"
+                        placeholder="เช่น การใช้โปรแกรมคอมพิวเตอร์, ภาษาต่างประเทศ, ฯลฯ"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="hobbies">งานอดิเรก</label>
+                    <textarea id="hobbies" name="hobbies" rows="3"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="notes">หมายเหตุ</label>
+                    <textarea id="notes" name="notes" rows="3"></textarea>
+                </div>
+            </div>
+
+            <div class="button-group">
+                <button type="submit" class="btn btn-primary">
+                    <span>💾</span>
+                    <span>บันทึกข้อมูล</span>
+                </button>
+                <button type="button" class="btn btn-secondary" onclick="resetForm()">
+                    <span>🔄</span>
+                    <span>ล้างข้อมูล</span>
+                </button>
+                <button type="button" class="btn btn-secondary" onclick="viewData()">
+                    <span>👁️</span>
+                    <span>ดูข้อมูลที่บันทึก</span>
+                </button>
+            </div>
+        </form>
+
+        <div class="card info-display" id="infoDisplay">
+            <h2 class="section-title">ข้อมูลที่บันทึกไว้</h2>
+            <div id="displayContent"></div>
+        </div>
+    </div>
+
+    <script>
+        // จัดการการอัพโหลดรูปภาพ
+        document.getElementById('photoInput').addEventListener('change', function (e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function (e) {
+                    const preview = document.getElementById('photoPreview');
+                    preview.src = e.target.result;
+                    preview.style.display = 'block';
+                    document.getElementById('uploadText').style.display = 'none';
+
+                    // บันทึกรูปภาพใน localStorage
+                    localStorage.setItem('profilePhoto', e.target.result);
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        // โหลดรูปภาพจาก localStorage เมื่อเปิดหน้า
+        window.addEventListener('load', function () {
+            const savedPhoto = localStorage.getItem('profilePhoto');
+            if (savedPhoto) {
+                const preview = document.getElementById('photoPreview');
+                preview.src = savedPhoto;
+                preview.style.display = 'block';
+                document.getElementById('uploadText').style.display = 'none';
+            }
+
+            // โหลดข้อมูลที่บันทึกไว้
+            loadFormData();
+        });
+
+        // บันทึกข้อมูล
+        document.getElementById('profileForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            const formData = new FormData(this);
+            const data = {};
+
+            formData.forEach((value, key) => {
+                data[key] = value;
+            });
+
+            // บันทึกลง localStorage
+            localStorage.setItem('profileData', JSON.stringify(data));
+
+            // แสดงข้อความสำเร็จ
+            const successMsg = document.getElementById('successMessage');
+            successMsg.classList.add('show');
+
+            setTimeout(() => {
+                successMsg.classList.remove('show');
+            }, 3000);
+
+            // เลื่อนขึ้นด้านบน
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // โหลดข้อมูลที่บันทึกไว้
+        function loadFormData() {
+            const savedData = localStorage.getItem('profileData');
+            if (savedData) {
+                const data = JSON.parse(savedData);
+                Object.keys(data).forEach(key => {
+                    const element = document.getElementById(key);
+                    if (element) {
+                        element.value = data[key];
+                    }
+                });
+            }
+        }
+
+        // ล้างข้อมูล
+        function resetForm() {
+            if (confirm('คุณต้องการล้างข้อมูลทั้งหมดใช่หรือไม่?')) {
+                document.getElementById('profileForm').reset();
+                document.getElementById('photoPreview').style.display = 'none';
+                document.getElementById('uploadText').style.display = 'block';
+                localStorage.removeItem('profileData');
+                localStorage.removeItem('profilePhoto');
+                document.getElementById('infoDisplay').style.display = 'none';
+            }
+        }
+
+        // ดูข้อมูลที่บันทึก
+        function viewData() {
+            const savedData = localStorage.getItem('profileData');
+            const displayDiv = document.getElementById('infoDisplay');
+            const contentDiv = document.getElementById('displayContent');
+
+            if (!savedData) {
+                alert('ยังไม่มีข้อมูลที่บันทึกไว้');
+                return;
+            }
+
+            const data = JSON.parse(savedData);
+            const labels = {
+                firstName: 'ชื่อ',
+                lastName: 'นามสกุล',
+                nickname: 'ชื่อเล่น',
+                birthdate: 'วันเกิด',
+                gender: 'เพศ',
+                nationality: 'สัญชาติ',
+                idCard: 'เลขบัตรประชาชน',
+                address: 'ที่อยู่',
+                phone: 'เบอร์โทรศัพท์',
+                email: 'อีเมล',
+                lineId: 'LINE ID',
+                facebook: 'Facebook',
+                education: 'ระดับการศึกษา',
+                institution: 'สถาบันการศึกษา',
+                major: 'สาขาวิชา',
+                gpa: 'เกรดเฉลี่ย',
+                occupation: 'อาชีพ',
+                company: 'บริษัท/หน่วยงาน',
+                position: 'ตำแหน่ง',
+                experience: 'ประสบการณ์ทำงาน',
+                skills: 'ทักษะ',
+                hobbies: 'งานอดิเรก',
+                notes: 'หมายเหตุ'
+            };
+
+            let html = '';
+            Object.keys(data).forEach(key => {
+                if (data[key]) {
+                    html += `
+                        <div class="info-item">
+                            <span class="info-label">${labels[key] || key}:</span>
+                            <span class="info-value">${data[key]}</span>
+                        </div>
+                    `;
+                }
+            });
+
+            contentDiv.innerHTML = html;
+            displayDiv.style.display = 'block';
+            displayDiv.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // จัดรูปแบบเลขบัตรประชาชน
+        document.getElementById('idCard').addEventListener('input', function (e) {
+            this.value = this.value.replace(/\D/g, '');
+        });
+
+        // จัดรูปแบบเบอร์โทรศัพท์
+        document.getElementById('phone').addEventListener('input', function (e) {
+            this.value = this.value.replace(/\D/g, '');
+        });
+    </script>
+</body>
+
+</html>
